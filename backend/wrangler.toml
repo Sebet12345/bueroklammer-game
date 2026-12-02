@@ -13,6 +13,6 @@ ALLOWED_ORIGINS = "https://bueroklammer-spiel.pages.dev"
 binding = "DB"
 database_name = "bueroklammer"
 # Erst nach dem Erstellen/Öffnen der echten D1 ersetzen; Platzhalter ist nicht deploybar.
-database_id = "<a7cfd528-874f-4e61-8bed-593f43d7c991>"
+database_id = "a7cfd528-874f-4e61-8bed-593f43d7c991"
 
 # ADMIN_KEY ausschließlich als Secret im Worker-Dashboard anlegen, niemals hier.
