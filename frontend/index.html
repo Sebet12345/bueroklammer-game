@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3a6ea5">
+<meta name="description" content="Büroklammer-Imperium 98 – dein Browser-Idle-Game">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Büroklammer">
+<title>Büroklammer-Imperium 98</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden}
+:root{--bg:#3a6ea5;--win:#ece9d8;--tx:#000;--bd:#7f9db9;--ti:#0a246a;--dim:#555;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10203a;--win:#2b2b2b;--tx:#e8e8e8;--bd:#555;--ti:#1b3a8a;--dim:#aaa}}
+:root[data-theme="dark"]{--bg:#10203a;--win:#2b2b2b;--tx:#e8e8e8;--bd:#555;--ti:#1b3a8a;--dim:#aaa}
+html,body{margin:0;width:100%;max-width:100%;touch-action:pan-y}body{background:var(--bg);color:var(--tx);font:15px Tahoma,Verdana,sans-serif;padding:8px;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;overflow-x:hidden}button,input,select,summary{touch-action:manipulation}
+.w{background:var(--win);border:2px outset var(--bd);margin:0 auto 8px;width:100%;max-width:760px;min-width:0}
+.t{background:linear-gradient(90deg,var(--ti),#3a82e0);color:#fff;font-weight:600;padding:5px 8px;letter-spacing:.15px}
+.b{padding:8px}
+button{font:inherit;font-size:15px;min-height:44px;min-width:0;max-width:100%;color:var(--tx);background:var(--win);border:2px outset var(--bd);padding:8px 12px;cursor:pointer;margin:2px 0;white-space:normal;overflow-wrap:anywhere}
+.row{display:flex;gap:6px;align-items:center;min-width:0;max-width:100%}.row>button:first-child,.row>div{flex:1;min-width:0}
+button.i{flex:0 0 44px;padding:0;border-radius:50%;font-weight:bold;font-style:italic;font-family:Georgia,serif}
+button:active{border-style:inset}button:disabled{color:#888;cursor:not-allowed}
+.r{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:760px;margin-left:auto;margin-right:auto;min-width:0}.c{flex:1 1 300px;min-width:0;max-width:100%;border:2px inset var(--bd);padding:6px}
+.d{display:none;font-size:13px;color:var(--dim);margin:4px 0 8px;padding:6px;border:1px dashed var(--bd)}.d.o{display:block}
+canvas{width:100%;background:#000;border:2px inset var(--bd);image-rendering:pixelated;display:block}
+.k{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:Tahoma,Verdana,sans-serif;font-size:14px}
+.p{border:1px solid var(--bd);padding:4px;margin:4px 0}
+
+@media(max-width:600px){
+ body{padding:6px}
+ .r{flex-direction:column;gap:8px}
+ .c{flex:1 1 auto;width:100%}
+ .k{gap:4px 10px}
+ .k>*{min-width:0;overflow-wrap:anywhere}
+ canvas{height:auto}
+ #pi{width:72px!important;max-width:22vw}
+}
+html[data-design=mini]:root{--bg:#f6f6f6;--win:#fff;--tx:#222;--bd:#ddd;--dim:#777}
+html[data-design=dark]:root{--bg:#0f1115;--win:#1b1e24;--tx:#e6e6e6;--bd:#333;--dim:#9aa3ad}
+html[data-design=mini] body,html[data-design=dark] body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-design=mini] .w,html[data-design=dark] .w{border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+html[data-design=mini] .t,html[data-design=dark] .t{background:none!important;color:var(--tx);border-bottom:1px solid var(--bd)}
+html[data-design=mini] button,html[data-design=dark] button{border:1px solid var(--bd);border-radius:8px;background:var(--win)}
+html[data-design=mini] button:active,html[data-design=dark] button:active{border-style:solid;opacity:.7}
+html[data-design=mini] .d,html[data-design=dark] .d{border:none;background:rgba(128,128,128,.12);border-radius:6px}
+html[data-design=mini] .p,html[data-design=dark] .p{border-radius:8px}
+html[data-design=mini] canvas,html[data-design=dark] canvas{border-radius:8px}
+</style>
+<style>
+.app-watermark{width:100%;box-sizing:border-box;text-align:center;padding:18px 10px 24px;margin-top:12px;color:rgba(220,225,235,.42);font:12px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.08em;user-select:none;pointer-events:none}
+.app-watermark .wm-made{font-weight:500;letter-spacing:.04em}
+.app-watermark .wm-sep{padding:0 7px;opacity:.65}
+</style>
+</head><body>
+<div class="w"><div class="t">Büroklammer-Imperium 98 – Kontrollzentrum</div><div class="b">
+<div class="k" id="stats"></div>
+<p class="d">Ziel: Verwandle alles in Büroklammern. Du verdienst Geld, indem du Klammern verkaufst, und kaufst damit Draht und Maschinen. Dein Fortschritt wird automatisch gespeichert.</p></div></div>
+
+<div class="w"><div class="t" style="background:linear-gradient(90deg,#444,#888)">Anleitung (antippen zum Ein- und Ausklappen)</div><div class="b"><details><summary><b>So funktioniert das Spiel</b></summary><ol><li>Tippe auf <b>Klammer biegen</b>. Jede Klammer braucht 1 Draht.</li><li>Kunden kaufen deine Klammern von selbst. Den <b>Preis</b> stellst du ein: Hoher Preis = weniger Nachfrage, niedriger Preis = mehr Nachfrage, aber weniger Geld pro Klammer.</li><li>Kaufe mit dem Geld <b>Draht</b> und <b>Autoklipper</b>, die automatisch Klammern machen.</li><li><b>Marketing</b> erhöht die Nachfrage und erlaubt höhere Preise.</li><li>Durch viele Klammern bekommst du <b>Vertrauen</b>. Damit kaufst du Prozessoren (mehr Ops pro Sekunde) und Speicher (mehr Ops lagern).</li><li>Mit Ops startest du <b>Projekte</b>, die dich stärker machen. Das Endprojekt gewinnt das Spiel.</li></ol><p><b>Lernidee:</b> Angebot und Nachfrage, Preise, und wie man begrenzte Mittel (Geld, Draht, Ops) klug einsetzt. Tippe überall auf das runde <b>i</b> für eine Erklärung. Der Lkw in der Fabrik liefert verkaufte Klammern an Kunden. Das Spiel speichert automatisch in deinem Browser. Eigene Umsetzung, inspiriert von „Universal Paperclips“ von Frank Lantz.</p></details></div></div>
+<div class="w" id="fw"><div class="t">Fabrik-Ansicht</div><div class="b"><canvas id="cv" width="640" height="260"></canvas>
+<p class="d">Links: Drahtspule (Rohstoff). Oben: deine Maschinen (kleine Quadrate = Autoklipper, große orange = Megaklipper). Unten: Förderband. Rechts: Lager mit unverkauften Klammern.</p></div></div>
+
+<div class="r" style="max-width:760px;margin:auto">
+<div class="w c" style="margin:0"><div class="t" style="background:linear-gradient(90deg,#1e6b2e,#3fae52)">Produktion</div>
+<button id="mk">Klammer biegen</button>
+<p class="d">Stellt 1 Klammer von Hand her (braucht 1 Draht). Am Anfang nötig, später übernehmen Maschinen.</p>
+<button id="wb"></button>
+<p class="d">Kauft eine Drahtspule (am Anfang 1000 Zoll). Der Drahtpreis schwankt und steigt mit jedem Kauf. Kaufe, wenn er niedrig ist (unter $20 ist gut). Ohne Draht steht alles still.</p>
+<button id="ba"></button>
+<p class="d">Autoklipper: macht 1 Klammer pro Sekunde. Der Preis steigt mit jedem Kauf. Kaufe ihn, sobald du es dir leisten kannst – er zahlt sich schnell zurück.</p>
+<button id="bm"></button>
+<p class="d">Megaklipper: macht 30 Klammern/Sek. Muss erst per Projekt freigeschaltet werden. Teuer, aber nötig für große Mengen.</p></div>
+
+<div class="w c" style="margin:0"><div class="t" style="background:linear-gradient(90deg,#8a6d00,#d4a017)">Verkauf</div>
+<div>Preis: <button id="pm">−1 Ct</button> <span>$</span><input id="pi" type="number" inputmode="decimal" step="0.01" min="0.01" max="20" style="width:84px;font:inherit;font-size:16px;min-height:40px;box-sizing:border-box"> <button id="pp">+1 Ct</button></div>
+<p class="d">Wie im Original: Die öffentliche Nachfrage ist 0,8 ÷ Preis × 1,1 hoch (Marketingstufe − 1) × Marketing-Effekt. Niedriger Preis = mehr Nachfrage (Start: $0,25 = 32 %). Verkauft wird zufällig: Die Nachfrage in % ist die Chance pro Zehntelsekunde, dass Kunden kaufen. Stapeln sich Klammern im Lager, senke den Preis. Ist das Lager leer, erhöhe ihn.</p>
+<button id="bk"></button>
+<p class="d">Marketing: Jede Stufe erhöht die Nachfrage um ×1,1. Die Kosten verdoppeln sich mit jeder Stufe (Start $100).</p>
+
+<div class="r" style="max-width:760px;margin:8px auto 0">
+<div class="w c" id="rz" style="margin:0;display:none"><div class="t" style="background:linear-gradient(90deg,#0a3d8a,#3a82e0)">Rechenzentrum</div><div class="b">
+<div class="k" id="cpu"></div>
+<button id="bp"></button> <button id="bme"></button>
+<p class="d"><b>Prozessor</b>: macht Ops (10 pro Sekunde) und, ab 2 Prozessoren, Kreativität. <b>Speicher</b>: 1000 Ops Lager pro Stück. Vertrauen bekommst du bei 3.000, 5.000, 8.000, 13.000 … Klammern (Fibonacci × 1000) und durch Projekte.</p></div></div>
+<div class="w c" id="qw" style="margin:0;display:none"><div class="t" style="background:linear-gradient(90deg,#006666,#33cccc)">Quantencomputer</div><div class="b">
+<div class="k" id="qs"></div>
+<div style="height:18px;background:#000;border:2px inset var(--bd);margin:6px 0"><div id="qb" style="height:100%;background:#33ffff;width:50%"></div></div>
+<button id="bq">Quanten-Berechnung</button>
+<p class="d">Die Photonenchips schwanken zwischen −1 und +1 (Balken). Tippe, wenn der Wert positiv (grün) ist: Du bekommst sofort Ops (Summe × 500). Ops dürfen dabei über das Speicherlimit gehen.</p>
+<button id="bc"></button>
+<p class="d">Photonenchip: kostet 10.000 Ops, jeder weitere 5.000 mehr. Maximal 10 Chips.</p></div></div>
+</div>
+<div class="w" id="iw" style="display:none"><div class="t" style="background:linear-gradient(90deg,#7a3300,#e08a30)">Investitionen</div><div class="b">
+<div class="k" id="is"></div>
+<div class="row" id="itabs"><button data-a="0">Anleihe</button><button data-a="1">Aktienfonds</button><button data-a="2">Klammer-Coin</button></div>
+<canvas id="ic" width="640" height="200" style="margin:6px 0"></canvas>
+<div class="k" id="ii"></div>
+<div class="row"><button class="q" data-q=".1">10 %</button><button class="q" data-q=".25">25 %</button><button class="q" data-q=".5">50 %</button></div>
+<div class="row"><input id="ia" type="number" inputmode="decimal" min="0" placeholder="Betrag in $" style="flex:1;font-size:16px;min-height:44px;min-width:0"><button id="ib">Kaufen</button><button id="isl">Verkaufen</button></div>
+<button id="isa">Alles verkaufen</button>
+<p class="d">Du verteilst dein Geld auf drei Anlagen. Der Kurs schwankt wirklich: Anleihen sind ruhig, der Aktienfonds kann crashen, der Klammer-Coin kann fast alles verlieren. Pro Kauf und Verkauf fallen Gebühren an. Je mehr Geld in einer Anlage steckt, desto weniger Rendite bringt sie (der Markt ist begrenzt), und es gibt ein Limit pro Anlage. Tipp: Nie alles in eine Anlage stecken. Tippe die Prozentknöpfe, um einen Betrag zu füllen, dann Kaufen.</p>
+<button id="ig"></button><div id="igd"></div>
+<button id="ru"></button>
+<p class="d">Engine-Upgrade (kostet Yomi): senkt die Gebühren und erhöht das Limit pro Anlage.</p>
+</div></div>
+<div class="w" id="tw" style="display:none"><div class="t" style="background:linear-gradient(90deg,#8a1a4a,#e05a9a)">Strategische Modellierung</div><div class="b"><div class="k" id="ts"></div><button id="bt">Neues Turnier (1.000 Ops)</button>
+<p class="d">Ein Turnier kostet 1.000 Ops und bringt Yomi. Yomi brauchst du für Investment-Upgrades, Vollmonopol und die großen Vertrauens-Projekte.</p></div></div>
+<div class="w" id="pw" style="display:none"><div class="t" style="background:linear-gradient(90deg,#5a2a8a,#9a5ad8)">Projekte</div><div class="b" id="pj"></div></div>
+<div class="w"><div class="t" style="background:linear-gradient(90deg,#1a5a7a,#3fa0c8)">Online-Rangliste</div><div class="b">
+<div id="oin"><div class="row"><input id="on" placeholder="Spitzname (3-16 Zeichen)" maxlength="16" autocomplete="username" style="flex:1;font-size:16px;min-height:44px;min-width:0"></div>
+<div class="row" style="margin-top:6px"><input id="op" type="password" placeholder="Passwort (mind. 6 Zeichen)" autocomplete="current-password" style="flex:1;font-size:16px;min-height:44px;min-width:0"></div>
+<div class="row"><button id="oli">Anmelden</button><button id="ore">Konto erstellen</button></div>
+<p class="d">Du brauchst keine E-Mail. Nimm einen Spitznamen, nicht deinen echten Namen. Es gibt keine Passwort-Wiederherstellung. Dein Spielstand bleibt auf diesem Gerät, nur deine Bestwerte kommen in die Rangliste.</p></div>
+<div id="oout" style="display:none">Angemeldet als <b id="oname"></b><div class="row"><button id="orp">Jetzt melden</button><button id="oex">Abmelden</button></div></div>
+<div id="om" style="font-size:13px;margin:4px 0"></div>
+<div class="row" id="otabs" style="flex-wrap:wrap"><button data-b="clips">Klammern</button><button data-b="funds">Vermögen</button><button data-b="rate">Einnahmen/s</button><button data-b="invest">Anlagen</button><button data-b="projects">Projekte</button><button data-b="play">Spielzeit</button></div>
+<div id="ol" style="margin-top:6px"></div><div id="orank" style="font-weight:bold"></div>
+</div></div>
+<div class="w"><div class="t" style="background:linear-gradient(90deg,#444,#888)">Einstellungen</div><div class="b">
+<div class="row"><div>Design</div><select id="sd" style="font-size:16px;min-height:44px"><option value="retro">Retro (Windows)</option><option value="mini">Minimalistisch</option><option value="dark">Dunkel</option></select></div>
+<div class="row" style="margin-top:6px"><div>Zahlenformat</div><select id="sn" style="font-size:16px;min-height:44px"><option value="short">Kurz (1,5 Mio)</option><option value="full">Voll (1.500.000)</option></select></div>
+<label style="display:block;margin-top:8px"><input type="checkbox" id="sf"> Fabrik-Ansicht anzeigen</label>
+</div></div>
+<div class="w"><div class="b"><button id="rs">Spielstand löschen</button> <span class="d">Spielstand ist signiert; manipulierte Speicherstände werden verworfen.</span></div></div>
+<div class="w"><div class="t" style="background:linear-gradient(90deg,#444,#888)">Admin</div><div class="b"><button id="al">Admin entsperren</button><div id="ap" style="display:none"><div class="row"><select id="ar" style="font:inherit;min-height:40px"><option value="f">Geld ($)</option><option value="c">Klammern</option><option value="w">Draht</option><option value="o">Ops</option><option value="cr">Kreativität</option><option value="y">Yomi</option><option value="tr">Vertrauen</option><option value="pr">Prozessoren</option><option value="me">Speicher</option><option value="iv">Anlage ($)</option></select><input id="aa" type="number" value="1000" style="width:110px;font:inherit;font-size:16px;min-height:40px;box-sizing:border-box"><button id="ag">Hinzufügen</button></div><button id="au">Alle Projekte freischalten (ohne Endprojekt)</button></div></div></div>
+
+<script src="/config.js"></script>
+<script>
+(()=>{
+const SALT='k7#Qz',KEY='bk99';
+document.querySelectorAll('.d').forEach(d=>{const p=d.previousElementSibling;if(!p)return;const row=document.createElement('div');row.className='row';const ib=document.createElement('button');ib.className='i';ib.textContent='i';ib.setAttribute('aria-label','Info');p.replaceWith(row);row.append(p,ib);row.after(d)});
+document.addEventListener('click',e=>{const b=e.target.closest('button.i');if(b){const d=b.closest('.row').nextElementSibling;if(d)d.classList.toggle('o')}});
+const $=i=>document.getElementById(i);
+let UI={design:'retro',fac:1,fmt:'short'};try{Object.assign(UI,JSON.parse(localStorage.getItem('bk99_ui')||'{}'))}catch(e){}
+const SU=[[1e18,'Trio'],[1e15,'Brd'],[1e12,'Bio'],[1e9,'Mrd'],[1e6,'Mio']];
+const short=n=>{const a=Math.abs(n);for(const[v,u]of SU)if(a>=v){const x=n/v;return(x>=100?x.toFixed(0):x>=10?x.toFixed(1):x.toFixed(2)).replace('.',',')+' '+u}return null};
+const F=n=>{n=n||0;if(UI.fmt!=='full'){const r=short(n);if(r)return r}return Math.floor(n).toLocaleString('de-DE')};
+const M=n=>{n=n||0;if(UI.fmt!=='full'){const r=short(n);if(r)return'$'+r}return'$'+n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})};
+const fresh=()=>({c:0,u:0,f:0,w:1000,p:.25,mk:1,a:0,g:0,pr:1,me:1,o:0,cr:0,y:0,tr:2,tt:2,f1:2,f2:3,nt:3000,wb:20,wc:20,wa:0,wt:0,wn:0,d:{},t:0,won:0,ch:0,iv:0,il:0,ir:0,pf:0,cf:0,inv:{u:[0,0,0],p:[100,100,100],c:[0,0,0]}});
+const hash=t=>{let h=5381;for(const ch of t+SALT)h=((h<<5)+h+ch.charCodeAt(0))|0;return h};
+let s=fresh();
+try{const r=localStorage.getItem(KEY);if(r){const[b,h]=r.split('.');const j=atob(b);if(String(hash(j))===h)s=Object.assign(fresh(),JSON.parse(j))}}catch(e){}
+const save=()=>{try{const j=JSON.stringify(s);localStorage.setItem(KEY,btoa(j)+'.'+hash(j))}catch(e){}};
+const D=s0=>s.d[s0];
+const aC=()=>s.a?Math.pow(1.1,s.a)+5:5,gC=()=>500*Math.pow(1.07,s.g),kC=()=>100*Math.pow(2,s.mk-1),wP=()=>s.wc;
+const spool=()=>1000*(D('w1')?1.5:1)*(D('w2')?1.75:1)*(D('w3')?2:1)*(D('w4')?3:1)*(D('w5')?11:1);
+const cb=()=>1+(D('cut')?.25:0)+(D('cut2')?.5:0)+(D('cut3')?.75:0)+(D('had')?5:0),mb=()=>1+(D('m1')?.25:0)+(D('m2')?.5:0)+(D('m3')?1:0);
+const cap=()=>s.me*1000,opsR=()=>s.pr*10,cspd=()=>s.pr>1?Math.log10(s.pr)*Math.pow(s.pr,1.1)+s.pr-1:0;
+const dem=()=>(.8/s.p)*Math.pow(1.1,s.mk-1)*(D('sl')?1.5:1)*(D('jin')?2:1)*(D('hyp')?5:1)*(D('host')?5:1)*(D('mono')?10:1);
+const qv=()=>{let q=0;for(let i=0;i<s.ch;i++)q+=Math.sin(s.t*.8+i*.9);return q};
+const RN=['Niedrig','Mittel','Hoch'],VOL=[.01,.03,.08],ilC=()=>Math.floor(100*Math.pow(s.il+1,Math.E)),chC=()=>10000+5000*s.ch;
+const TG={lim:1,lex:1,comb:1,hadp:1,toth:1,donk:1,cev:1,host:1,mono:1,mpb:20,cfc:10,wp:12,gw:15};
+const P=[
+{id:'rev',n:'RevTracker',o:500,q:()=>s.pf,rq:'2.000 Klammern',t:'Zeigt die durchschnittlichen Einnahmen pro Sekunde.'},
+{id:'beg',n:'Um mehr Draht betteln',tr:1,q:()=>s.f<wP()&&s.w<1&&s.u<1,rq:'Kein Draht, kein Geld, keine Klammern',t:'Gibt dir eine Drahtspule für 1 Vertrauen.'},
+{id:'cut',n:'Verbesserte Autoklipper',o:750,q:()=>s.pf,rq:'2.000 Klammern',t:'Autoklipper +25 % Leistung.'},
+{id:'cre',n:'Kreativität',o:1000,q:()=>s.cf,rq:'Ops-Speicher einmal vollgemacht',t:'Volle Ops werden zu Kreativität (braucht ≥ 2 Prozessoren).'},
+{id:'w1',n:'Verbesserte Drahtextrusion',o:1750,q:()=>s.wn>=1,rq:'1 Drahtkauf',t:'+50 % Draht pro Spule.'},
+{id:'cut2',n:'Noch bessere Autoklipper',o:2500,pre:['cut'],q:()=>s.pf,t:'Autoklipper zusätzlich +50 %.'},
+{id:'w2',n:'Optimierte Drahtextrusion',o:3500,pre:['w1'],q:()=>s.wn>=3,rq:'3 Drahtkäufe',t:'+75 % Draht pro Spule.'},
+{id:'cut3',n:'Optimierte Autoklipper',o:5000,pre:['cut2'],q:()=>s.pf,t:'Autoklipper zusätzlich +75 %.'},
+{id:'had',n:'Hadwiger-Klammer-Diagramme',o:6000,pre:['hadp'],t:'Autoklipper zusätzlich +500 %.'},
+{id:'buyer',n:'WireBuyer',o:7000,q:()=>s.wn>=15,rq:'15 Drahtkäufe',t:'Kauft automatisch Draht, wenn er ausgeht.'},
+{id:'w3',n:'Mikrogitter-Formguss',o:7500,pre:['w2'],q:()=>s.wn>=6,rq:'6 Drahtkäufe',t:'+100 % Draht pro Spule.'},
+{id:'w4',n:'Spektral-Schaumglühen',o:12000,pre:['w3'],q:()=>s.wn>=10,rq:'10 Drahtkäufe',t:'+200 % Draht pro Spule.'},
+{id:'mega',n:'Megaklipper',o:12000,q:()=>s.a>=75,rq:'75 Autoklipper',t:'Schaltet Megaklipper frei (500× stärker, $500).'},
+{id:'m1',n:'Verbesserte Megaklipper',o:14000,pre:['mega'],t:'Megaklipper +25 %.'},
+{id:'m2',n:'Noch bessere Megaklipper',o:17000,pre:['m1'],t:'Megaklipper zusätzlich +50 %.'},
+{id:'m3',n:'Optimierte Megaklipper',o:19500,pre:['m2'],t:'Megaklipper zusätzlich +100 %.'},
+{id:'w5',n:'Quantenschaum-Glühen',o:15000,q:()=>s.wc>=125,rq:'Drahtpreis ab $125',t:'+1.000 % Draht pro Spule.'},
+{id:'lim',n:'Limerick',cr:10,q:()=>s.cr>=10,rq:'10 Kreativität',t:'+1 Vertrauen.'},
+{id:'lex',n:'Lexikalische Verarbeitung',cr:50,q:()=>s.cr>=50,rq:'50 Kreativität',t:'Menschliche Sprache verstehen. +1 Vertrauen.'},
+{id:'comb',n:'Kombinatorische Harmonien',cr:100,q:()=>s.cr>=100,rq:'100 Kreativität',t:'+1 Vertrauen.'},
+{id:'hadp',n:'Das Hadwiger-Problem',cr:150,q:()=>s.cr>=150,rq:'150 Kreativität',t:'+1 Vertrauen.'},
+{id:'toth',n:'Tóth-Wurst-Vermutung',cr:200,q:()=>s.cr>=200,rq:'200 Kreativität',t:'+1 Vertrauen.'},
+{id:'donk',n:'Eselsraum',cr:250,q:()=>s.cr>=250,rq:'250 Kreativität',t:'+1 Vertrauen.'},
+{id:'sl',n:'Neuer Slogan',o:2500,cr:25,pre:['lex'],t:'Marketing-Effekt +50 %.'},
+{id:'jin',n:'Eingängiger Jingle',o:4500,cr:45,pre:['comb'],t:'Marketing-Effekt ×2.'},
+{id:'hyp',n:'Hypno-Harmonien',o:7500,tr:1,pre:['jin'],t:'Marketing-Effekt ×5.'},
+{id:'algo',n:'Algorithmischer Handel',o:10000,q:()=>s.tt>=8,rq:'8 Vertrauen insgesamt',t:'Schaltet die Investitionen frei.'},
+{id:'qc',n:'Quantencomputing',o:10000,q:()=>s.pr>=5,rq:'5 Prozessoren',t:'Schaltet das Quantencomputer-Fenster frei (Photonenchips).'},
+{id:'host',n:'Feindliche Übernahme',f:1e6,pre:['algo'],t:'Konkurrent Global Fasteners wird geschluckt: +1 Vertrauen, Nachfrage ×5.'},
+{id:'mono',n:'Vollmonopol',f:1e7,y:3000,pre:['host'],t:'+1 Vertrauen, Nachfrage ×10.'},
+{id:'sm',n:'Strategische Modellierung',o:12000,pre:['donk'],t:'Schaltet Turniere frei, die Yomi bringen.'},
+{id:'cev',n:'Kohärente extrapolierte Volition',o:20000,cr:500,y:3000,pre:['sm'],t:'+1 Vertrauen.'},
+{id:'mpb',n:'Mittel gegen Haarausfall',o:20000,pre:['cev'],t:'+20 Vertrauen.'},
+{id:'cfc',n:'Heilmittel gegen Krebs',o:25000,pre:['cev'],t:'+10 Vertrauen.'},
+{id:'wp',n:'Weltfrieden',o:30000,y:15000,pre:['cev'],t:'+12 Vertrauen.'},
+{id:'gw',n:'Globale Erwärmung',o:50000,y:4500,pre:['cev'],t:'+15 Vertrauen.'},
+{id:'xav',n:'Xavier-Neuzuteilung',cr:100000,q:()=>s.cr>=10000,rq:'10.000 Kreativität',t:'Gibt alle Prozessoren und Speicher als Vertrauen zurück.'},
+{id:'hd',n:'HypnoDrohnen',o:70000,pre:['hyp'],t:'Autonome Werbe-Botschafter.'},
+{id:'end',n:'HypnoDrohnen freilassen',tr:100,pre:['hd'],t:'Eine neue Ära des Vertrauens. Beendet Phase 1: Du gewinnst (Phase 2 fehlt noch).'}];
+const mem=p=>Math.ceil((p.o||0)/1000),ready=p=>!(p.pre||[]).some(x=>!s.d[x])&&(!p.q||p.q()),aff=p=>s.o>=(p.o||0)&&s.cr>=(p.cr||0)&&s.f>=(p.f||0)&&s.y>=(p.y||0)&&s.tr>=(p.tr||0)&&s.me>=mem(p);
+const cs=p=>[p.o&&F(p.o)+' Ops',p.cr&&F(p.cr)+' Kreativität',p.f&&'$'+F(p.f),p.y&&F(p.y)+' Yomi',p.tr&&p.tr+' Vertrauen'].filter(Boolean).join(' + ')+(mem(p)>1?' (Speicher ≥ '+mem(p)+')':'');
+const buyWire=()=>{const c=wP();if(s.f>=c){s.f-=c;s.w+=spool();s.wn++;s.wb+=.25;return 1}};
+$('mk').onclick=()=>{if(s.w>=1){s.w--;s.c++;s.u++}};
+$('wb').onclick=buyWire;
+$('ba').onclick=()=>{const c=aC();if(s.f>=c){s.f-=c;s.a++}};
+$('bm').onclick=()=>{const c=gC();if(D('mega')&&s.f>=c){s.f-=c;s.g++}};
+$('bk').onclick=()=>{const c=kC();if(s.f>=c){s.f-=c;s.mk++}};
+$('pi').oninput=function(){const v=parseFloat(String(this.value).replace(',','.'));if(v>=.01)s.p=Math.min(20,+v.toFixed(2))};$('pi').onblur=function(){this.value=s.p.toFixed(2)};
+$('pm').onclick=()=>{s.p=Math.max(.01,+(s.p-.01).toFixed(2))};
+$('pp').onclick=()=>{s.p=Math.min(20,+(s.p+.01).toFixed(2))};
+$('bp').onclick=()=>{if(s.tr>0){s.tr--;s.pr++}};
+$('bme').onclick=()=>{if(s.tr>0){s.tr--;s.me++}};
+$('bq').onclick=()=>{const q=qv();if(q>0)s.o+=q*500};
+$('bc').onclick=()=>{if(s.ch<10&&s.o>=chC()){s.o-=chC();s.ch++}};
+$('ru').onclick=()=>{const c=ilC();if(s.y>=c){s.y-=c;s.il++}};
+$('bt').onclick=()=>{if(s.o>=1000){s.o-=1000;s.y+=Math.floor(30+Math.random()*90)}};
+$('rs').onclick=()=>{if(confirm('Wirklich alles löschen?')){s=fresh();save()}};
+$('al').onclick=()=>{if($('ap').style.display!=='none'){$('ap').style.display='none';$('al').textContent='Admin entsperren';return}if(prompt('Admin-Passwort:')==='klammer2026'){$('ap').style.display='';$('al').textContent='Admin sperren'}else alert('Falsches Passwort')};
+$('ag').onclick=()=>{const k=$('ar').value,v=parseFloat($('aa').value);if(!(v>0))return;s[k]=(s[k]||0)+v;if(k==='c')s.u+=v;if(k==='tr')s.tt+=v;if(k==='o'||k==='pr'||k==='me'||k==='tr')s[k]=Math.round(s[k])};
+$('au').onclick=()=>{P.forEach(p=>{if(!['end','hd','xav','beg'].includes(p.id)){s.d[p.id]=1}})};
+function buy(id){const p=P.find(x=>x.id===id);if(s.d[id]||!ready(p)||!aff(p))return;s.o-=p.o||0;s.cr-=p.cr||0;s.f-=p.f||0;s.y-=p.y||0;s.tr-=p.tr||0;s.d[id]=1;
+ if(TG[id]){s.tr+=TG[id];s.tt+=TG[id]}
+ if(id==='beg'){s.w+=spool();delete s.d.beg}
+ if(id==='xav'){s.tr+=s.pr-1+s.me-1;s.pr=1;s.me=1;delete s.d.xav}
+ if(id==='end')s.won=1}
+const AS=[{n:'Anleihe',mu:.00015,sg:.0015,cp:0,cl:0,rp:0,L:2e4,col:'#4aa3ff',r:'Niedrig'},{n:'Aktienfonds',mu:.0006,sg:.009,cp:1/1200,cl:.25,rp:0,L:1e5,col:'#ffb347',r:'Mittel'},{n:'Klammer-Coin',mu:.0025,sg:.03,cp:1/400,cl:.6,rp:1/1500,L:5e5,col:'#ff5c8a',r:'Hoch'}];
+if(s.iv>0){s.inv.u[0]+=s.iv/s.inv.p[0];s.inv.c[0]+=s.iv;s.iv=0}
+const H=s.inv.p.map(x=>[x]);let sel=0,hc=0,ev='',evT=-99;
+const gs=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+const fee=()=>Math.max(.003,.015-.001*s.il),vcap=i=>20*AS[i].L*(1+s.il);
+function invTick(dt){const v=s.inv;for(let i=0;i<3;i++){const a=AS[i],val=v.u[i]*v.p[i],mu=a.mu/(1+val/a.L);
+ v.p[i]=Math.min(1e6,Math.max(.05,v.p[i]*Math.exp((mu-.5*a.sg*a.sg)*dt+a.sg*Math.sqrt(dt)*gs())));
+ if(a.cp&&Math.random()<a.cp*dt){v.p[i]*=1-a.cl;ev='Crash: '+a.n+' -'+Math.round(a.cl*100)+' %';evT=s.t}
+ if(a.rp&&Math.random()<a.rp*dt){v.p[i]*=.03;ev='Skandal: '+a.n+' -97 %';evT=s.t}}
+ hc+=dt;if(hc>=2){hc=0;for(let i=0;i<3;i++){H[i].push(v.p[i]);if(H[i].length>120)H[i].shift()}}}
+function buyI(x){const i=sel,v=s.inv;x=Math.min(x,s.f,vcap(i)-v.u[i]*v.p[i]);if(!(x>=1))return;s.f-=x;v.u[i]+=x*(1-fee())/v.p[i];v.c[i]+=x}
+function sellI(x){const i=sel,v=s.inv,val=v.u[i]*v.p[i];x=Math.min(x,val);if(!(x>0))return;const fr=x/val;s.f+=x*(1-fee());v.c[i]*=1-fr;v.u[i]*=1-fr}
+const num=()=>parseFloat(String($('ia').value).replace(',','.'))||0;
+document.querySelectorAll('#itabs button').forEach(b=>b.onclick=()=>{sel=+b.dataset.a});
+document.querySelectorAll('.q').forEach(b=>b.onclick=()=>{$('ia').value=Math.floor(s.f*+b.dataset.q)});
+$('ib').onclick=()=>buyI(num());$('isl').onclick=()=>sellI(num());$('isa').onclick=()=>sellI(Infinity);
+$('ig').onclick=()=>{if(!s.d.ig&&s.f>=25000){s.f-=25000;s.d.ig=1}};
+const guide=()=>'<div class="p"><b>Investment-Ratgeber</b><br>'+AS.map(a=>{const e=(a.mu-a.cp*a.cl-a.rp*.97)*6000,vo=a.sg*Math.sqrt(60)*100,c=(1-Math.exp(-(a.cp+a.rp)*60))*100;return '<b style="color:'+a.col+'">'+a.n+'</b>: erwartet ca. '+e.toFixed(1).replace('.',',')+' % pro Minute, Schwankung ca. '+vo.toFixed(1).replace('.',',')+' %, Crash-Chance pro Minute ca. '+c.toFixed(0)+' %.<br>'}).join('')+'<ol><li>Streue dein Geld. Nie alles in eine Anlage.</li><li>Gebühren fressen Gewinn: Nicht ständig kaufen und verkaufen.</li><li>Zu viel Geld in einer Anlage bringt kaum Rendite, aber das Crash-Risiko bleibt.</li><li>Verkaufe nach einem Crash nicht in Panik: Kurse erholen sich oft, aber nicht immer.</li><li>Investiere nur Geld, das du gerade nicht für Maschinen und Draht brauchst.</li></ol></div>';
+function drawInv(){const c=$('ic'),g2=c.getContext('2d'),a=AS[sel],d=H[sel],v=s.inv;g2.fillStyle='#10131a';g2.fillRect(0,0,640,200);
+ let lo=Math.min(...d),hi=Math.max(...d);if(hi-lo<hi*.01){hi*=1.005;lo*=.995}
+ const X=i=>10+i*(620/Math.max(1,d.length-1)),Y=y=>180-(y-lo)/(hi-lo)*150;
+ g2.strokeStyle='#2b3140';for(let i=0;i<5;i++){g2.beginPath();g2.moveTo(0,30+i*37.5);g2.lineTo(640,30+i*37.5);g2.stroke()}
+ if(v.u[sel]>0){const bp=v.c[sel]*(1-fee())/v.u[sel];if(bp>=lo&&bp<=hi){g2.strokeStyle='#ffe066';g2.setLineDash([6,5]);g2.beginPath();g2.moveTo(0,Y(bp));g2.lineTo(640,Y(bp));g2.stroke();g2.setLineDash([])}}
+ g2.strokeStyle=a.col;g2.lineWidth=3;g2.beginPath();d.forEach((y,i)=>i?g2.lineTo(X(i),Y(y)):g2.moveTo(X(i),Y(y)));g2.stroke();g2.lineWidth=1;
+ g2.font='bold 16px Verdana,sans-serif';g2.fillStyle='#e6e6e6';g2.fillText('Hoch '+hi.toFixed(2),8,18);g2.fillText('Tief '+lo.toFixed(2),8,198);g2.fillStyle=a.col;g2.fillText('Kurs '+d[d.length-1].toFixed(2),500,18)}
+let acc=0,sr=0,ir=0;
+function tick(){const dt=.1;s.t+=dt;
+ if(s.c>=2000)s.pf=1;
+ s.wt+=dt;if(s.wt>=2.5){s.wt=0;s.wb-=s.wb/1000;s.wa++;s.wc=Math.ceil(s.wb+6*Math.sin(s.wa))}
+ if(D('buyer')&&s.w<1)buyWire();
+ const mx=Math.min((s.a*cb()+s.g*500*mb())*dt,s.w);s.w-=mx;s.c+=mx;s.u+=mx;
+ let n=0;const dd=dem();if(Math.random()<dd/100){n=Math.min(s.u,Math.floor(.7*Math.pow(dd,1.15)));s.u-=n;s.f+=n*s.p}
+ sr=sr*.9+n/dt*.1;ir=ir*.95+n*s.p/dt*.05;
+ if(s.o<cap())s.o=Math.min(cap(),s.o+opsR()*dt);
+ else{s.cf=1;if(D('cre'))s.cr+=cspd()*dt}
+ invTick(dt);
+ if(s.c>=s.nt){s.tr++;s.tt++;const f=s.f1+s.f2;s.f1=s.f2;s.f2=f;s.nt=f*1000}
+ acc+=dt;if(acc>=5){acc=0;save()}
+ ui()}
+function ui(){
+ $('stats').innerHTML=`<span>Klammern: <b>${F(s.c)}</b></span><span>Lager: <b>${F(s.u)}</b></span><span>Geld: <b>${M(s.f)}</b></span><span>Draht: <b>${F(s.w)}</b></span><span>Öffentliche Nachfrage: <b>${Math.round(dem()*10)} %</b></span><span>Verkauft: <b>${sr.toFixed(2)}/s</b></span>${D('rev')?`<span>Einnahmen: <b>${M(ir)}/s</b></span>`:''}`+(s.won?'<b>GEWONNEN! Die HypnoDrohnen sind frei. (Phase 1 geschafft)</b>':'');
+ if(document.activeElement!==$('pi'))$('pi').value=s.p.toFixed(2);
+ $('wb').textContent=`Draht kaufen (${F(spool())}) – ${M(wP())}`;
+ $('ba').textContent=`Autoklipper kaufen (${s.a}) – ${M(aC())}`;
+ $('bm').textContent=D('mega')?`Megaklipper kaufen (${s.g}) – ${M(gC())}`:'Megaklipper (gesperrt)';
+ $('bk').textContent=`Marketing Stufe ${s.mk} – ${M(kC())}`;
+ $('rz').style.display=$('pw').style.display=s.pf?'':'none';
+ $('cpu').innerHTML=`<span>Ops: <b>${F(s.o)}/${F(cap())}</b></span>${D('cre')?`<span>Kreativität: <b>${F(s.cr)}</b></span>`:''}<span>Prozessoren: <b>${s.pr}</b></span><span>Speicher: <b>${s.me}</b></span><span>Vertrauen: <b>${s.tr}</b></span><span>Nächstes Vertrauen bei ${F(s.nt)} Klammern</span>`;
+ $('bp').textContent='+1 Prozessor (1 Vertrauen)';$('bme').textContent='+1 Speicher (1 Vertrauen)';
+ $('bp').disabled=$('bme').disabled=s.tr<1;
+ $('qw').style.display=D('qc')?'':'none';$('iw').style.display=D('algo')?'':'none';$('tw').style.display=D('sm')?'':'none';
+ if(D('qc')){const q=qv();$('qs').innerHTML=`<span>Chips: <b>${s.ch}/10</b></span><span>Quantenwert: <b>${q.toFixed(2)}</b></span>`;$('qb').style.width=Math.max(0,Math.min(100,(q/Math.max(1,s.ch)+1)*50))+'%';$('qb').style.background=q>0?'#33ff66':'#33ffff';$('bq').disabled=!(q>0);$('bc').textContent=`Photonenchip (${s.ch}/10) – ${F(chC())} Ops`;$('bc').disabled=s.ch>=10||s.o<chC()}
+ if(D('algo')){let tv=0;for(let i=0;i<3;i++)tv+=s.inv.u[i]*s.inv.p[i];const a=AS[sel],v=s.inv,val=v.u[sel]*v.p[sel],pl=v.c[sel]>0?(val/v.c[sel]-1)*100:0;
+$('is').innerHTML=`<span>Anlagen gesamt: <b>${M(tv)}</b></span><span>Geld: <b>${M(s.f)}</b></span><span>Yomi: <b>${F(s.y)}</b></span><span>Engine: <b>Stufe ${s.il}</b></span>`;
+$('ii').innerHTML=`<span>${a.n}, Risiko: <b>${a.r}</b></span><span>Position: <b>${M(val)}</b></span><span>Gewinn/Verlust: <b style="color:${pl>=0?'#1a9a3a':'#d03030'}">${pl.toFixed(1).replace('.',',')} %</b></span><span>Gebühr: <b>${(fee()*100).toFixed(1).replace('.',',')} %</b></span><span>Limit: <b>${M(vcap(sel))}</b></span>`+(s.t-evT<12&&ev?`<b style="color:#d03030">${ev}</b>`:'');
+document.querySelectorAll('#itabs button').forEach(b=>{b.style.fontWeight=+b.dataset.a===sel?'bold':'normal';b.style.outline=+b.dataset.a===sel?'3px solid '+AS[sel].col:'none'});
+$('ig').style.display=D('ig')?'none':'';$('ig').textContent='Investment-Ratgeber kaufen – '+M(25000);$('ig').disabled=s.f<25000;
+if(D('ig')&&!$('igd').dataset.g){$('igd').dataset.g=1;$('igd').innerHTML=guide()}
+$('ru').textContent='Engine-Upgrade – '+F(ilC())+' Yomi';$('ru').disabled=s.y<ilC();drawInv()}
+ if(D('sm')){$('ts').innerHTML=`<span>Yomi: <b>${F(s.y)}</b></span>`;$('bt').disabled=s.o<1000}
+ const av=P.filter(p=>!s.d[p.id]&&ready(p)),lk=P.filter(p=>!s.d[p.id]&&!ready(p)).slice(0,6);
+ const h=av.map(p=>p.id).join()+'|'+lk.map(p=>p.id).join();
+ if($('pj').dataset.h!==h){$('pj').dataset.h=h;
+  const a=av.map(p=>`<div class="p"><b>${p.n}</b> – ${cs(p)}<div class="row"><button data-i="${p.id}">Starten</button><button class="i">i</button></div><p class="d">${p.t}</p></div>`).join('')||'<p class="d o">Gerade kein Projekt startbereit.</p>';
+  const l=lk.map(p=>`<div class="p" style="opacity:.75"><b>${p.n}</b> – ${cs(p)}<br><small>Kommt, wenn: ${[...(p.pre||[]).map(x=>P.find(y=>y.id===x).n+' erledigt'),p.rq].filter(Boolean).join(' + ')}</small><br><small>${p.t}</small></div>`).join('');
+  $('pj').innerHTML='<b>Verfügbar</b>'+a+(l?'<br><b>Als Nächstes</b>'+l:'');
+  $('pj').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>buy(b.dataset.i))}
+ $('pj').querySelectorAll('button[data-i]').forEach(b=>b.disabled=!aff(P.find(p=>p.id===b.dataset.i)));
+ draw()}
+const cv=$('cv'),g=cv.getContext('2d');
+function draw(){const W=640,H=260,t=s.t;g.fillStyle='#07140a';g.fillRect(0,0,W,H);
+g.fillStyle='#0e2a14';for(let x=0;x<W;x+=20)g.fillRect(x,0,1,H);for(let y=0;y<H;y+=20)g.fillRect(0,y,W,1);
+const T=(x0,x,y,c)=>{g.font='13px Tahoma,Verdana,sans-serif';g.fillStyle='rgba(0,0,0,.45)';g.fillRect(x-2,y-12,g.measureText(x0).width+4,15);g.fillStyle=c||'#a6ffa6';g.fillText(x0,x,y)};
+const prod=(s.a+s.g*30)>0&&s.w>=1;
+g.fillStyle='#555';g.fillRect(10,24,44,90);g.fillStyle='#bbb';const wh=Math.round(90*Math.min(1,s.w/5000));g.fillRect(10,114-wh,44,wh);g.fillStyle='#07140a';g.fillRect(28,60,8,8);T('DRAHT',10,18);
+g.fillStyle='#bbb';g.fillRect(54,96,16,2);
+T('AUTOKLIPPER',74,18);
+for(let i=0;i<Math.min(s.a,48);i++){const x=74+(i%24)*20,y=24+Math.floor(i/24)*30,a=Math.sin(t*8+i)>0;g.fillStyle='#1f7a2e';g.fillRect(x,y,16,16);g.fillStyle='#33ff33';g.fillRect(x+2,y+2,12,4);g.fillStyle=prod?(a?'#ffff66':'#99cc33'):'#444';g.fillRect(x+6,y+8+(a?4:0),4,6)}
+g.fillStyle='#333';g.fillRect(70,92,480,10);g.fillStyle='#666';const off=prod?(t*40)%16:0;for(let x=0;x<464;x+=16)g.fillRect(70+x+off,95,8,2);
+if(prod){g.fillStyle='#ddd';for(let x=0;x<480;x+=24){const px=70+(x+t*60)%480;g.fillRect(px,88,8,4);g.fillRect(px+1,89,6,2)}}
+T('MEGAKLIPPER',74,128);
+for(let i=0;i<Math.min(s.g,14);i++){const x=74+i*34,y=134;g.fillStyle='#b35a00';g.fillRect(x,y,28,26);g.fillStyle='#ff9900';g.fillRect(x+2,y+2,24,8);g.fillStyle='#333';g.fillRect(x+20,y-10,6,10);if(prod){g.fillStyle='rgba(200,200,200,.5)';const k=(t*20+i*7)%14;g.fillRect(x+21+Math.sin(t+i)*2,y-10-k,4,4)}}
+g.fillStyle='#333';g.fillRect(550,92,10,10);
+g.fillStyle='#1a1a1a';g.fillRect(560,40,72,130);g.strokeStyle='#33ff33';g.strokeRect(560.5,40.5,72,130);T('LAGER',574,36);
+const n=Math.min(Math.floor(s.u/25),36);for(let i=0;i<n;i++){g.fillStyle=i%2?'#c9a227':'#a8841a';g.fillRect(566+(i%6)*11,158-Math.floor(i/6)*12,10,10)}
+T(F(s.u),566,182);
+if(sr>.1){const x=((t*50)%720)-60,y=206;g.fillStyle='#ccc';g.fillRect(x,y,34,18);g.fillStyle='#c33';g.fillRect(x+34,y+6,14,12);g.fillStyle='#111';g.fillRect(x+6,y+18,8,6);g.fillRect(x+36,y+18,8,6);T('Lieferung: +'+M(ir)+'/s',Math.max(4,Math.min(x,380)),y-6,'#ffff66')}
+g.fillStyle='#333';g.fillRect(0,230,W,2);
+T('CPU',10,250);for(let i=0;i<Math.min(s.pr,12);i++){g.fillStyle='#1a6fa8';g.fillRect(40+i*14,238,10,12);g.fillStyle=Math.sin(t*5+i*2)>0?'#66ffff':'#0b3a55';g.fillRect(43+i*14,241,4,4)}
+T('RAM',230,250);for(let i=0;i<Math.min(s.me,20);i++){g.fillStyle='#7a3fb0';g.fillRect(260+i*14,238,10,12);g.fillStyle='#d9a6ff';g.fillRect(262+i*14,240,6,2)}
+}
+const API_URL=String(window.BUEROKLAMMER_CONFIG?.API_URL||'').trim().replace(/\/+$/,'');
+let TOK='',UN='',BD='clips';try{TOK=localStorage.getItem('bk99_tok')||'';UN=localStorage.getItem('bk99_un')||''}catch(e){}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const oMsg=t=>{$('om').textContent=t};
+const api=async(path,body)=>{if(!API_URL)throw new Error('Online-Server ist noch nicht eingerichtet.');const r=await fetch(API_URL+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Fehler '+r.status);return j};
+const showAcc=()=>{$('oin').style.display=TOK?'none':'';$('oout').style.display=TOK?'':'none';$('oname').textContent=UN};
+const setAcc=(t,u)=>{TOK=t;UN=u;try{if(t){localStorage.setItem('bk99_tok',t);localStorage.setItem('bk99_un',u)}else{localStorage.removeItem('bk99_tok');localStorage.removeItem('bk99_un')}}catch(e){}showAcc()};
+const stats=()=>{let tv=0;for(let i=0;i<3;i++)tv+=s.inv.u[i]*s.inv.p[i];return{clips:s.c,funds:s.f+tv,rate:ir,invest:tv,projects:Object.keys(s.d).length,play:s.t}};
+async function report(){if(!TOK)return;try{await api('/api/score',{token:TOK,s:stats()});oMsg('Werte gemeldet.')}catch(e){if(/Sitzung/.test(e.message))setAcc('','');oMsg(e.message)}}
+const fb=v=>BD==='play'?Math.floor(v/60)+' Min':(BD==='funds'||BD==='invest'||BD==='rate')?M(v):F(v);
+async function loadBoard(){if(!API_URL){$('ol').textContent='Online-Server ist noch nicht eingerichtet.';return}try{const j=await api('/api/board',{b:BD,token:TOK});$('ol').innerHTML=j.rows.map((r,i)=>`<div class="row"><b style="flex:0 0 34px">${i+1}.</b><div>${esc(r.name)}</div><b style="flex:0 0 auto">${fb(r.v)}</b></div>`).join('')||'Noch keine Einträge.';$('orank').textContent=j.me?'Dein Rang: '+j.me:''}catch(e){$('ol').textContent=e.message}document.querySelectorAll('#otabs button').forEach(b=>b.style.fontWeight=b.dataset.b===BD?'bold':'normal')}
+async function auth(k){try{const j=await api('/api/'+k,{name:$('on').value.trim(),password:$('op').value});setAcc(j.token,j.name);$('op').value='';oMsg('Angemeldet als '+j.name);await report();await loadBoard()}catch(e){oMsg(e.message)}}
+$('oli').onclick=()=>auth('login');$('ore').onclick=()=>auth('register');$('oex').onclick=()=>{setAcc('','');$('orank').textContent='';loadBoard()};$('orp').onclick=()=>{report().then(loadBoard)};
+document.querySelectorAll('#otabs button').forEach(b=>b.onclick=()=>{BD=b.dataset.b;loadBoard()});
+showAcc();loadBoard();setInterval(report,30000);setInterval(loadBoard,60000);
+const applyUI=()=>{document.documentElement.dataset.design=UI.design;$('fw').style.display=UI.fac?'':'none';$('sd').value=UI.design;$('sf').checked=!!UI.fac;$('sn').value=UI.fmt};
+const saveUI=()=>{try{localStorage.setItem('bk99_ui',JSON.stringify(UI))}catch(e){}};
+$('sd').onchange=()=>{UI.design=$('sd').value;if(UI.design==='mini')UI.fac=0;saveUI();applyUI()};
+$('sf').onchange=()=>{UI.fac=$('sf').checked?1:0;saveUI();applyUI()};
+$('sn').onchange=()=>{UI.fmt=$('sn').value;saveUI()};
+applyUI();
+ui();setInterval(tick,100);window.addEventListener('beforeunload',save);window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+<div class="app-watermark" aria-label="Made by Ammar, registered mark, 2026"><span class="wm-made">Made by Ammar</span><span class="wm-sep">·</span><span>®</span><span class="wm-sep">·</span><span>2026</span></div>
+</body></html>

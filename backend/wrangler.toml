@@ -1,0 +1,18 @@
+# Dieses Projekt ist NUR der API-Worker, kein Static-Assets-Projekt.
+name = "bueroklammer-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+# Exakte Pages-Origin, ohne abschließenden Schrägstrich. Mehrere mit Komma trennen.
+# Keine Zugangsdaten; HTTPS-Origins von eigenen Domains können ergänzt werden.
+ALLOWED_ORIGINS = "https://<DEIN-PAGES-PROJEKT>.pages.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bueroklammer"
+# Erst nach dem Erstellen/Öffnen der echten D1 ersetzen; Platzhalter ist nicht deploybar.
+database_id = "<ECHTE-D1-DATENBANK-ID>"
+
+# ADMIN_KEY ausschließlich als Secret im Worker-Dashboard anlegen, niemals hier.
