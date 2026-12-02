@@ -7,7 +7,7 @@ workers_dev = true
 [vars]
 # Exakte Pages-Origin, ohne abschließenden Schrägstrich. Mehrere mit Komma trennen.
 # Keine Zugangsdaten; HTTPS-Origins von eigenen Domains können ergänzt werden.
-ALLOWED_ORIGINS = "https://<DEIN-PAGES-PROJEKT>.pages.dev"
+ALLOWED_ORIGINS = "https://bueroklammer-spiel.pages.dev"
 
 [[d1_databases]]
 binding = "DB"
